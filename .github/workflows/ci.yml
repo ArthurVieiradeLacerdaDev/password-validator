@@ -11,13 +11,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # Atualizado para a v4 (resolve o aviso amarelo do Node.js)
     - name: Checkout do código
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
-    - name: Configurar Docker Compose
-      run: sudo apt-get update && sudo apt-get install docker-compose-plugin -y
-
+    # Removemos o passo de instalação, pois o ubuntu-latest já tem o Docker Compose V2!
+    
     - name: Rodar aplicação e testes com Docker Compose
-      # O parâmetro --exit-code-from faz a pipeline falhar caso os testes falhem e 
-      # desliga tudo automaticamente quando os testes terminam.
       run: docker compose up --build --exit-code-from tests
