@@ -1,0 +1,23 @@
+name: Pipeline de Testes de Segurança
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout do código
+      uses: actions/checkout@v3
+
+    - name: Configurar Docker Compose
+      run: sudo apt-get update && sudo apt-get install docker-compose-plugin -y
+
+    - name: Rodar aplicação e testes com Docker Compose
+      # O parâmetro --exit-code-from faz a pipeline falhar caso os testes falhem e 
+      # desliga tudo automaticamente quando os testes terminam.
+      run: docker compose up --build --exit-code-from tests
